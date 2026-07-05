@@ -1,9 +1,4 @@
-"""
-Unit tests for the Inventory Management System.
-Covers Flask API endpoints (including the OpenFoodFacts lookup route)
-and the openfoodfacts.py helper functions. External calls are mocked
-with unittest.mock so no real network requests are made during testing.
-"""
+
 
 from unittest.mock import patch, MagicMock
 import pytest
@@ -15,7 +10,7 @@ import openfoodfacts
 @pytest.fixture
 def client():
     flask_app.app.config["TESTING"] = True
-    # Reset inventory before each test so tests don't affect each other.
+    
     flask_app.inventory.clear()
     flask_app.inventory.extend([
         {
@@ -32,9 +27,7 @@ def client():
         yield test_client
 
 
-# ---------------------------------------------------------------------------
-# CRUD endpoint tests
-# ---------------------------------------------------------------------------
+
 
 def test_get_all_items(client):
     response = client.get("/inventory")
@@ -91,9 +84,6 @@ def test_delete_item_not_found(client):
     assert response.status_code == 404
 
 
-# ---------------------------------------------------------------------------
-# Flask lookup route tests (mocked external call)
-# ---------------------------------------------------------------------------
 
 @patch("app.requests.get")
 def test_lookup_barcode_found(mock_get, client):
@@ -125,9 +115,7 @@ def test_lookup_barcode_not_found(mock_get, client):
     assert response.status_code == 404
 
 
-# ---------------------------------------------------------------------------
-# openfoodfacts.py helper function tests (mocked external calls)
-# ---------------------------------------------------------------------------
+
 
 @patch("openfoodfacts.requests.get")
 def test_fetch_by_barcode_success(mock_get):
